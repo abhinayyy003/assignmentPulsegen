@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Management</title>
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/stylesheets/indexstyle.css" />
+  </head>
+  <body>
+    <nav>
+      <a>Scroll Down ↓</a>
+      <a> to Login</a>
+    </nav>
+
+    <section class="hero"></section>
+
+    <section class="about">
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="tenant">Tenant Name</label>
+          <input
+            type="text"
+            id="tenant"
+            name="tenant"
+            placeholder="Enter your tenant name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <button type="submit" id="submitBtn">Login</button>
+
+        <div id="message" class="message"></div>
+      </form>
+
+      <div class="create-admin-link">
+        <a href="/create-admin">Create Tenant Admin!</a>
+      </div>
+    </section>
+
+    <div class="lottie-container">
+      <div class="lottie"></div>
+      <div class="hero-img">
+        <img src="./images/hero-img.jpg" alt="" />
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="./javascripts/indexscript.js"></script>
+  </body>
+</html>

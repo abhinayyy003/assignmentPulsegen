@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Management</title>
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/stylesheets/userDashboard.css" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-info">
+        <h2>Video Dashboard</h2>
+        <p>Logged in as: <strong><%= email %></strong></p>
+        <span class="tenant-badge">Tenant: <%= tenant %></span>
+      </div>
+      <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="container">
+      <h1>Video Management</h1>
+
+      <div class="upload-section">
+        <h3>Upload New Video</h3>
+        <p>Upload your video for automatic AI-powered content moderation</p>
+
+        <div class="file-input-wrapper">
+          <input type="file" id="videoFile" accept="video/*" />
+          <label for="videoFile" class="file-label">Choose Video File</label>
+        </div>
+
+        <div class="file-name" id="fileName"></div>
+        <button class="upload-btn" id="uploadBtn">Upload & Analyze</button>
+
+        <div class="progress-container" id="progressContainer">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-text" id="progressText">Uploading...</p>
+        </div>
+
+        <div class="processing-status" id="processingStatus">
+          <h4>
+            <span class="spinner"></span>
+            Analyzing video content
+          </h4>
+          <p>
+            AI is scanning each frame for content safety. This may take a few
+            moments.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">
+            All Videos
+          </button>
+          <button class="filter-btn" data-filter="safe">Safe</button>
+          <button class="filter-btn" data-filter="flagged">Flagged</button>
+          <button class="filter-btn" data-filter="processing">
+            Processing
+          </button>
+        </div>
+        <div class="video-count" id="videoCount">0 videos</div>
+      </div>
+
+      <div class="videos-grid" id="videosGrid"></div>
+
+      <div class="empty-state" id="emptyState" style="display: none">
+        <h3>No videos found</h3>
+        <p>Upload your first video to get started</p>
+      </div>
+    </div>
+
+    <div id="videoModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <video id="modalVideo" class="modal-video" controls></video>
+        <div class="modal-info" id="modalInfo"></div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="./javascripts/userDashboard.js"></script>
+  </body>
+</html>

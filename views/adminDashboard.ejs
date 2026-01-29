@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Management</title>
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="/stylesheets/adminDashboard.css" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="header-info">
+        <h2>Admin Dashboard</h2>
+        <p>Logged in as: <strong><%= email %></strong></p>
+        <span class="tenant-badge">Tenant: <%= tenant %></span>
+      </div>
+      <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="create-user">
+          Create User
+        </button>
+        <button class="tab-btn" data-tab="manage-users">Manage Users</button>
+        <button class="tab-btn" data-tab="view-videos">View All Videos</button>
+      </div>
+
+      <div id="create-user" class="tab-content active">
+        <h1>Create Tenant User</h1>
+        <p class="subtitle">Add a new user to your tenant</p>
+
+        <div class="info-banner">
+          <h3>Auto-Send Credentials</h3>
+          <p>
+            A secure password will be automatically generated and sent to the
+            user's email along with tenant name and login instructions. The user
+            can start using the platform immediately.
+          </p>
+        </div>
+
+        <div class="form-section">
+          <form id="createUserForm">
+            <div class="form-group">
+              <label for="email">User Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter user email address"
+                required
+              />
+            </div>
+
+            <button type="submit" id="submitBtn" class="submit-btn">
+              Create User & Send Credentials
+            </button>
+          </form>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div id="userInfo" class="user-info-card">
+          <h3>User Created Successfully</h3>
+          <div class="user-info-grid">
+            <div class="info-item">
+              <div class="info-label">Tenant</div>
+              <div class="info-value" id="displayTenant"></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Email</div>
+              <div class="info-value" id="displayEmail"></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Role</div>
+              <div class="info-value" id="displayRole"></div>
+            </div>
+          </div>
+          <div class="status-sent">
+            <span>Credentials Sent to Email</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="manage-users" class="tab-content">
+        <h1>Manage Users</h1>
+        <p class="subtitle">View and manage all users in your tenant</p>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-label">Total Users:</span>
+            <span class="stat-value" id="totalUsers">0</span>
+          </div>
+          <button id="refreshUsers" class="refresh-btn">Refresh</button>
+        </div>
+
+        <div id="usersMessage" class="message"></div>
+
+        <div class="table-container">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Created At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr>
+                <td colspan="4" class="loading">Loading users...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="view-videos" class="tab-content">
+        <h1>All Tenant Videos</h1>
+        <p class="subtitle">View all videos uploaded by users in your tenant</p>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="videoFilter">Filter by status:</label>
+            <select id="videoFilter">
+              <option value="all">All Videos</option>
+              <option value="safe">Safe</option>
+              <option value="flagged">Flagged</option>
+              <option value="processing">Processing</option>
+            </select>
+          </div>
+          <button id="refreshVideos" class="refresh-btn">Refresh</button>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-label">Total Videos:</span>
+            <span class="stat-value" id="totalVideos">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Safe:</span>
+            <span class="stat-value stat-safe" id="safeVideos">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Flagged:</span>
+            <span class="stat-value stat-flagged" id="flaggedVideos">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Processing:</span>
+            <span class="stat-value stat-processing" id="processingVideos"
+              >0</span
+            >
+          </div>
+        </div>
+
+        <div id="videosMessage" class="message"></div>
+
+        <div class="table-container">
+          <table id="videosTable">
+            <thead>
+              <tr>
+                <th>Video Name</th>
+                <th>Uploaded By</th>
+                <th>Status</th>
+                <th>Moderation Score</th>
+                <th>Size</th>
+                <th>Upload Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="videosTableBody">
+              <tr>
+                <td colspan="7" class="loading">Loading videos...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="deleteModal" class="modal">
+      <div class="modal-content">
+        <h3>Confirm Deletion</h3>
+        <p id="deleteModalMessage"></p>
+        <div class="modal-actions">
+          <button id="confirmDelete" class="btn-danger">Delete</button>
+          <button id="cancelDelete" class="btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/javascripts/adminDashboard.js"></script>
+  </body>
+</html>

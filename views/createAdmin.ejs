@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Management</title>
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/stylesheets/createAdmin.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Create Tenant Admin</h1>
+      <p class="subtitle">Set up your tenant administrator account</p>
+
+      <form id="createAdminForm">
+        <div class="form-group">
+          <label for="tenant">Tenant Name</label>
+          <input
+            type="text"
+            id="tenant"
+            name="tenant"
+            placeholder="Enter tenant name (e.g., CTO)"
+            required
+            minlength="3"
+            maxlength="30"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Admin Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter admin email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter password (min 6 characters)"
+            required
+            minlength="6"
+          />
+        </div>
+
+        <button type="submit" id="submitBtn">Create Admin Account</button>
+      </form>
+
+      <div id="message" class="message"></div>
+
+      <div class="back-link">
+        <a href="/">← Back to Login</a>
+      </div>
+    </div>
+    <script src="./javascripts/createAdmin.js"></script>
+  </body>
+</html>
